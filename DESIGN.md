@@ -50,7 +50,8 @@ Street Ledger is an **original game in this genre**. It uses the same well-known
 1. Look at the market in your current city.
 2. Buy, sell, stash, ship, bank, borrow, or buy gear.
 3. Travel to another city. This costs one day and the $100 fare (you hitch a ride for free when broke).
-4. On arrival: interest is charged, couriers deliver, new prices are rolled, a news event may fire, and the cops may spot you.
+   Or **rest** (lay low) to stay put for a day: no fare, and half the usual chance of the cops spotting you.
+4. On arrival (or after resting): interest is charged, couriers deliver, new prices are rolled, a news event may fire, and the cops may spot you.
 5. After day 30 (or when you retire or die) the game ends. Score = cash + bank − debt.
 
 ### Numbers
@@ -80,7 +81,7 @@ Port Halcyon (home), Ironvale, Marisol Bay, Cinder Heights, Northgate, Delta Row
 - 4%, only if debt is over $15k: the shark's goons beat you up (−5 to −15 health).
 
 ### Police
-- Chance per arrival (only when carrying goods): 8% + (coat fill % ÷ 5).
+- Chance per arrival (only when carrying goods): 8% + (coat fill % ÷ 5), halved when resting.
 - Size: 1 + rand(0..=min(day/7, 3)) cops, 20 HP each.
 - **Fight** (needs a gun): your shot rolls the weapon's accuracy and damage. Each surviving cop then gets a 30% chance to hit for 3–9 (a vest halves it). Clearing all cops gives you $200–900 per downed cop.
 - **Run**: success chance is 55% − 8% × cops (minimum 15%). On failure the cops fire.

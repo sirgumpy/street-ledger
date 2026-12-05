@@ -445,7 +445,16 @@ impl Game {
             self.say(LogKind::Info, "Too broke for a ticket, you hitch a ride.");
         }
         self.city = dest;
-        self.next_day();
+        self.next_day(false);
+        Ok(())
+    }
+
+    /// Stay in the current city for a day: no fare, but time (and interest) still passes.
+    /// Laying low halves the chance the cops notice you.
+    pub fn wait(&mut self) -> Res {
+        self.ensure_free()?;
+        self.say(LogKind::Info, format!("You lay low in {} for a day.", CITIES[self.city]));
+        self.next_day(true);
         Ok(())
     }
 
@@ -457,7 +466,7 @@ impl Game {
         }
     }
 
-    fn next_day(&mut self) {
+    fn next_day(&mut self, stayed: bool) {
         self.day += 1;
         if self.debt > 0 {
             self.debt += (self.debt * DEBT_INTEREST_PCT + 99) / 100;
@@ -470,13 +479,17 @@ impl Game {
             self.say(LogKind::Event, "Time's up! Your career is over.");
             return;
         }
-        self.say(LogKind::Info, format!("Day {}: you arrive in {}.", self.day, CITIES[self.city]));
+        if stayed {
+            self.say(LogKind::Info, format!("Day {}: a new day in {}.", self.day, CITIES[self.city]));
+        } else {
+            self.say(LogKind::Info, format!("Day {}: you arrive in {}.", self.day, CITIES[self.city]));
+        }
         if self.day == self.max_days {
             self.say(LogKind::Event, "Last day! Sell everything; goods are worthless at the end.");
         }
         self.roll_prices();
         self.roll_event();
-        self.roll_cops();
+        self.roll_cops(stayed);
     }
 
     fn deliver_shipments(&mut self) {
@@ -561,12 +574,15 @@ impl Game {
         }
     }
 
-    fn roll_cops(&mut self) {
+    fn roll_cops(&mut self, laying_low: bool) {
         if self.is_over() {
             return;
         }
         let load = self.carried() as i64 * 100 / self.capacity.max(1) as i64;
-        let pct = 8 + load / 5;
+        let mut pct = 8 + load / 5;
+        if laying_low {
+            pct /= 2;
+        }
         if self.carried() > 0 && self.rng.chance(pct) {
             let extra = self.rng.range(0, (self.day as i64 / 7).min(3));
             let n = 1 + extra as usize;
@@ -725,6 +741,22 @@ mod tests {
         assert_eq!(g.day, 2);
         assert_eq!(g.city, 1);
         assert_eq!(g.debt, START_DEBT + START_DEBT * DEBT_INTEREST_PCT / 100);
+    }
+
+    #[test]
+    fn waiting_passes_a_day_without_fare_or_moving() {
+        let mut g = quiet_game();
+        let cash = g.cash;
+        g.wait().unwrap();
+        assert_eq!(g.day, 2);
+        assert_eq!(g.city, HOME);
+        assert_eq!(g.debt, START_DEBT + START_DEBT * DEBT_INTEREST_PCT / 100);
+        // No fare is charged; only a random mugging can change cash.
+        if g.log.iter().any(|(_, m)| m.contains("mugged")) {
+            assert!(g.cash < cash);
+        } else {
+            assert_eq!(g.cash, cash);
+        }
     }
 
     #[test]

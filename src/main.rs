@@ -236,6 +236,10 @@ impl App {
             KeyCode::Char('t') => {
                 self.mode = Mode::PickCity { purpose: CityPurpose::Travel, sel: (self.game.city + 1) % N_CITIES }
             }
+            KeyCode::Char('r') => {
+                let r = self.game.wait();
+                self.report(r);
+            }
             KeyCode::Char('p') => {
                 if self.game.inventory[d] == 0 {
                     self.game.say(LogKind::Bad, format!("You aren't carrying any {}.", DRUGS[d].name));

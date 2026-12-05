@@ -172,7 +172,7 @@ fn draw_footer(f: &mut Frame, app: &App, area: Rect) {
     let hint = match &app.mode {
         _ if app.game.is_over() => "[n] new game  [q] quit",
         _ if app.game.encounter.is_some() => "[f] fight  [r] run  [s] surrender",
-        Mode::Normal => "↑↓ select  [b]uy [s]ell  [t]ravel  [d]eposit/[w]ithdraw stash  [p] ship  [m]oney [l]oan [g]ear  [?] help [q]uit",
+        Mode::Normal => "↑↓ select  [b]uy [s]ell  [t]ravel [r]est  [d]eposit/[w]ithdraw stash  [p] ship  [m]oney [l]oan [g]ear  [?] help [q]uit",
         Mode::Qty { .. } => "type a number · Enter (empty = max) · Esc cancel",
         Mode::PickCity { .. } => "↑↓ or 1-6 · Enter choose · Esc cancel",
         Mode::Bank => "[d]eposit  [w]ithdraw  Esc",
@@ -301,13 +301,15 @@ fn draw_modal(f: &mut Frame, app: &App) {
             f.render_stateful_widget(list, inner, &mut st);
         }
         Mode::Help => {
-            let inner = popup(f, 72, 20, "How to play");
+            let inner = popup(f, 72, 22, "How to play");
             let text = vec![
                 Line::raw("Buy low, sell high. You have 30 days to pay off the loan shark"),
                 Line::raw("and build the biggest fortune you can. Score = cash + bank − debt."),
                 Line::raw(""),
                 Line::raw("• Travelling costs a day and the fare. Prices change every day,"),
                 Line::raw("  and news events can crash or spike a price."),
+                Line::raw("• Rest [r] to lay low for a day: no fare, half the cop risk,"),
+                Line::raw("  but debt interest still grows."),
                 Line::raw("• Green prices are bargains, red ones are spikes."),
                 Line::raw("• Debt grows 8% a day. The shark lives in Port Halcyon."),
                 Line::raw("• Every city has a stash: leave goods and come back later."),

@@ -19,6 +19,7 @@ Optional: `--seed N` for a reproducible game.
 | ↑/↓, j/k | select commodity |
 | b / s | buy / sell (Enter with no number = max) |
 | t | travel (1 day + fare) |
+| r | rest: lay low here for a day (no fare, half the cop risk) |
 | d / w | deposit to / withdraw from this city's stash |
 | p | ship carried goods to another city's stash by courier |
 | m | bank |
