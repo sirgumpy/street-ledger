@@ -1,0 +1,16 @@
+[package]
+name = "street-ledger"
+version = "0.1.0"
+edition = "2024"
+description = "A terminal trading game in the classic 'buy low, sell high' crime-sim genre"
+license = "MIT"
+
+[[bin]]
+name = "street-ledger"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.30"
+
+[profile.release]
+lto = true
